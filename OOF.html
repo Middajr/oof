@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hendrickson – [H] Option Order Form (Drum Brake) – Dynamic HTML</title>
+  <style>
+    :root {
+      --brand: #cc0000; /* Hendrickson red accent */
+      --bg: #f7f7f9;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #0f766e;
+      --warn: #ca8a04;
+      --bad: #b91c1c;
+      --card: #ffffff;
+      --line: #e5e7eb;
+    }
+    html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Segoe UI Emoji"; }
+    header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 50; }
+    header .wrap { display:flex; align-items:center; gap:1rem; padding: .75rem 1rem; max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 1.25rem; margin:0; }
+    .badge { font-size: .8rem; color: #fff; background: var(--brand); padding:.25rem .5rem; border-radius: .4rem; }
+    main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+    .grid { display:grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    section.card { background: var(--card); border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+    section.card header { border-bottom: 1px solid var(--line); }
+    section.card header h2 { font-size: 1rem; margin:0; padding: .75rem 1rem; }
+    .body { padding: 1rem; }
+    .row { display:grid; grid-template-columns: 1fr; gap:.75rem; margin-bottom: 1rem; }
+    @media (min-width: 700px) { .row.cols-2 { grid-template-columns: 1fr 1fr; } .row.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .row.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    label { font-weight: 600; font-size: .9rem; }
+    input[type=text], input[type=tel], input[type=number], input[type=date], select, textarea {
+      width: 100%; padding:.5rem .6rem; border:1px solid var(--line); border-radius:.4rem; background: #fff; color: var(--text);
+    }
+    textarea { min-height: 5rem; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    .help { display:block; font-size: .8rem; color: var(--muted); margin-top:.25rem; }
+    .note { padding: .5rem .6rem; border-left: 4px solid var(--brand); background: #fff7f7; }
+    .rules { font-size: .85rem; color: var(--muted); }
+    .chip { display:inline-block; padding:.15rem .35rem; font-size:.8rem; border-radius:.35rem; border:1px solid var(--line); background:#fff; margin-right:.35rem; margin-top:.35rem; }
+    .flex { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:.4rem; background: var(--brand); color:#fff; border:none; border-radius:.4rem; padding: .55rem .8rem; font-weight:600; cursor:pointer; }
+    .btn.secondary { background: #374151; }
+    .btn.ghost { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn.small { font-size:.85rem; padding:.4rem .6rem; }
+    .table { width:100%; border-collapse: collapse; }
+    .table th, .table td { border:1px solid var(--line); padding:.5rem; text-align:left; }
+    .table th { background:#fafafa; }
+    .status { font-weight:700; }
+    .status.ok { color: var(--ok); }
+    .status.warn { color: var(--warn); }
+    .status.bad { color: var(--bad); }
+    .footer { margin-top: 2rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+    .hide { display:none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">DRUM BRAKE</div>
+      <h1>[H] Option Order Form – AUS (Dynamic)</h1>
+      <span class="muted">Release: 49441-686-AUS_06 • 27/11/2024</span>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <header><h2>Customer & Job Details</h2></header>
+      <div class="body">
+        <div class="row cols-3">
+          <div><label>Customer</label><input id="customer" type="text" placeholder="Company / Customer name" /></div>
+          <div><label>Fleet Name</label><input id="fleet" type="text" /></div>
+          <div><label>Contact</label><input id="contact" type="text" /></div>
+        </div>
+        <div class="row cols-3">
+          <div><label>Phone</label><input id="phone" type="tel" /></div>
+          <div><label>Job #</label><input id="job" type="text" /></div>
+          <div><label>Order #</label><input id="order" type="text" /></div>
+        </div>
+        <div class="row cols-2">
+          <div><label>Dispatch Date – Weldables</label><input id="dispatch_weld" type="date" /></div>
+          <div><label>Dispatch Date – Suspension</label><input id="dispatch_susp" type="date" /></div>
+        </div>
+        <div class="row cols-2">
+          <div><label>Delivery Address</label><input id="address" type="text" /></div>
+          <div><label>Trailer Configuration</label>
+            <select id="trailer_config">
+              <option value="">Select…</option>
+              <option value="2">2 – Tandem</option>
+              <option value="3">3 – Axle Dog / Tridem</option>
+              <option value="4">4 – Axle Dog / Quad</option>
+              <option value="5">5 – Axle Dog</option>
+              <option value="6">6 – Axle Dog</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>Comments</label><textarea id="comments" placeholder="Notes, special instructions, etc."></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="step1">
+      <header><h2>STEP 1 – Select the Base Model</h2></header>
+      <div class="body">
+        <p class="muted">Refer to Hendrickson Suspension Drawing Package 49441-151. Choose the base axle/suspension model below.</p>
+        <div class="row cols-2">
+          <div>
+            <label>Base Model</label>
+            <select id="base_model"></select>
+            <span id="base_model_meta" class="help"></span>
+          </div>
+          <div>
+            <label>Wheels</label>
+            <select id="wheel_size">
+              <option value="">Select…</option>
+              <option value="22.5">22.5"</option>
+              <option value="19.5">19.5"</option>
+            </select>
+            <span class="help">Auto-set based on base model; can be overridden if applicable.</span>
+          </div>
+        </div>
+        <div class="row cols-3">
+          <div>
+            <label>S.O.C. (Specific Option Code)</label>
+            <input id="soc" type="text" placeholder="L or J" />
+            <span class="help">Typically L for 22.5" wheel end and J for 19.5" configurations.</span>
+          </div>
+          <div>
+            <label>Track</label>
+            <input id="track" type="text" placeholder="e.g., 73''" />
+          </div>
+          <div>
+            <label>Brake Family</label>
+            <select id="brake_family">
+              <option value="16.5">16.5" Drum</option>
+              <option value="15">15" Drum</option>
+            </select>
+          </div>
+        </div>
+        <div class="row cols-2">
+          <div>
+            <label>Spindle</label>
+            <select id="spindle">
+              <option value="HP">HP (Parallel)</option>
+            </select>
+          </div>
+          <div>
+            <label>Axle</label>
+            <select id="axle">
+              <option value="LDA">LDA</option>
+            </select>
+          </div>
+        </div>
+        <div class="note">For steerable axles (CONNEX ST – HS25L / HS23T), tapered hangers are not available.</div>
+      </div>
+    </section>
+
+    <section class="card" id="step2">
+      <header><h2>STEP 2 – Wheel End & Other Options</h2></header>
+      <div class="body">
+        <div class="row cols-3">
+          <div>
+            <label>Axle Option</label>
+            <select id="opt_axle">
+              <option value="C">C – Standard</option>
+              <option value="P">P – TIREMAAX PRO</option>
+              <option value="L">L – TIREMAAX PRO-LB (Load Based)</option>
+            </select>
+          </div>
+          <div>
+            <label>Brakes</label>
+            <select id="opt_brakes"></select>
+            <span id="brake_rules" class="help"></span>
+          </div>
+          <div>
+            <label>Slack Adjuster</label>
+            <select id="opt_slack">
+              <option value="F">F – Auto 5" (127mm)</option>
+              <option value="G">G – Auto 5.5" (140mm)</option>
+              <option value="H">H – Auto 6" (152mm)</option>
+              <option value="J">J – Auto 6.5" (165mm)</option>
+              <option value="K">K – Auto 7" (178mm)</option>
+            </select>
+            <span class="help">5", 6.5" & 7" not available with AANL & Steerables. 6" recommended with 3" stroke chambers.</span>
+          </div>
+        </div>
+        <div class="row cols-3">
+          <div>
+            <label>Wheel Bearing Package</label>
+            <select id="opt_wb">
+              <option value="7">7 – HXL7®</option>
+            </select>
+          </div>
+          <div>
+            <label>Hub & Drum</label>
+            <select id="opt_hubdrum"></select>
+            <span id="hubdrum_rules" class="help"></span>
+          </div>
+          <div>
+            <label>ABS</label>
+            <select id="opt_abs">
+              <option value="1">1 – Sensor</option>
+              <option value="2">2 – No Sensor</option>
+            </select>
+          </div>
+        </div>
+        <div class="row cols-3">
+          <div>
+            <label>Shock / Hubcap</label>
+            <select id="opt_shock">
+              <option value="2">2 – Road Friendly Shock – Std Hubcap</option>
+              <option value="C">C – Road Friendly Shock – Chrome Hubcap</option>
+              <option value="P">P – Std Shock (HD Bracket) – Std Hubcap</option>
+              <option value="Q">Q – Std Shock (HD Bracket) – Chrome Hubcap</option>
+              <option value="A">A – ZMD – Std Hubcap</option>
+              <option value="B">B – ZMD – Chrome Hubcap</option>
+            </select>
+            <span class="help">Some options are not available with Steerable and/or TIREMAAX – see rules.</span>
+          </div>
+          <div>
+            <label>Drum Air Chambers</label>
+            <select id="opt_chamber">
+              <option value="0">0 – Not Required</option>
+              <option value="1">1 – 24</option>
+              <option value="2">2 – 30</option>
+              <option value="3">3 – 24/30</option>
+              <option value="4">4 – 30/30</option>
+              <option value="5">5 – 24 (3" Stroke)</option>
+              <option value="6">6 – 30 (3" Stroke)</option>
+              <option value="7">7 – 24/30 (3" Stroke)</option>
+              <option value="8">8 – 30/30 (3" Stroke)</option>
+            </select>
+            <span id="chamber_rules" class="help"></span>
+          </div>
+          <div>
+            <label>Ride Height (Hangers)</label>
+            <select id="ride_height"></select>
+            <span class="help">Hangers are ordered under separate part numbers derived from Base Model & Ride Height.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="step3">
+      <header><h2>STEP 3 – Accessories</h2></header>
+      <div class="body">
+        <div class="row cols-4">
+          <div>
+            <label>TIREMAAX System</label>
+            <select id="tiremaax">
+              <option value="none">None</option>
+              <option value="TM">TM – TIREMAAX PRO</option>
+              <option value="TL">TL – TIREMAAX PRO-LB</option>
+            </select>
+            <span class="help">PRO-LB only suitable with specified tyre sizes; LB-only ranges apply to certain base models.</span>
+          </div>
+          <div>
+            <label>Wheel Size</label>
+            <select id="acc_wheel_size">
+              <option value="22.5">22.5"</option>
+              <option value="19.5">19.5"</option>
+            </select>
+          </div>
+          <div>
+            <label>Wheel Style</label>
+            <select id="wheel_style">
+              <option value="dual">Dual</option>
+              <option value="super_single">Super Single</option>
+            </select>
+          </div>
+          <div>
+            <label>Wheel Material</label>
+            <select id="wheel_mat">
+              <option value="aluminium">Aluminium</option>
+              <option value="steel">Steel</option>
+              <option value="light_aluminium">Light Aluminium (ULT36)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row cols-4">
+          <div>
+            <label>Trailer Configuration</label>
+            <select id="acc_trailer">
+              <option value="2">2 – Tandem</option>
+              <option value="3">3 – Axle Dog / Tridem</option>
+              <option value="4">4 – Axle Dog / Quad</option>
+              <option value="5">5 – Axle Dog</option>
+              <option value="6">6 – Axle Dog</option>
+            </select>
+          </div>
+          <div>
+            <label>Pressure Setting</label>
+            <select id="pressure">
+              <option value="085">085</option>
+              <option value="090">090</option>
+              <option value="095">095</option>
+              <option value="100">100</option>
+              <option value="110">110</option>
+              <option value="120">120</option>
+            </select>
+          </div>
+          <div>
+            <label>EBS Adapter</label>
+            <select id="ebs">
+              <option value="none">None</option>
+              <option value="K">K – Knorr-Bremse</option>
+              <option value="W">W – Wabco</option>
+            </select>
+          </div>
+          <div>
+            <label>Indicator Light</label>
+            <select id="indicator">
+              <option value="none">No Wire Harness</option>
+              <option value="MV">MV – 12/24V LED</option>
+            </select>
+          </div>
+        </div>
+        <p class="note">TIREMAAX PRO-LB is only suitable with tyre sizes: 11R22.5, 275/70/R22.5, 275/80/R22.5, 295/75/R22.5, 305/70/R22.5, 385/65/R22.5 & 385/55/R22.5. Additional LB-only constraints apply by base model.
+        </p>
+
+        <details>
+          <summary>Steerable accessories</summary>
+          <div class="row cols-2">
+            <div>
+              <label>12/24V Self-centering air kit (Drum, Dual Tyres)</label>
+              <input type="number" id="acc_sc_dual" min="0" value="0" />
+              <span class="help">Part: 98606-252</span>
+            </div>
+            <div>
+              <label>12/24V Self-centering air kit + EBS lockout (Drum, Dual Tyres)</label>
+              <input type="number" id="acc_sc_dual_ebs" min="0" value="0" />
+              <span class="help">Part: 98606-354</span>
+            </div>
+            <div>
+              <label>12/24V Self-centering air kit (Drum, Super Single)</label>
+              <input type="number" id="acc_sc_ss" min="0" value="0" />
+              <span class="help">Part: 98606-370</span>
+            </div>
+            <div>
+              <label>12/24V Self-centering air kit + EBS lockout (Drum, Super Single)</label>
+              <input type="number" id="acc_sc_ss_ebs" min="0" value="0" />
+              <span class="help">Part: 98606-372</span>
+            </div>
+            <div>
+              <label>Lift Kit (HT230TA)</label>
+              <input type="number" id="acc_lift_ht230" min="0" value="0" />
+              <span class="help">Part: S-24343</span>
+            </div>
+            <div>
+              <label>Lift Kit (HT250US)</label>
+              <input type="number" id="acc_lift_ht250" min="0" value="0" />
+              <span class="help">Part: S-24657</span>
+            </div>
+            <div>
+              <label>Lift Kit Control Valve (Auto/Auto)</label>
+              <input type="number" id="acc_valve_autoauto" min="0" value="0" />
+            </div>
+            <div>
+              <label>Lift Kit Control Valve (Auto/Manual)</label>
+              <input type="number" id="acc_valve_automan" min="0" value="0" />
+            </div>
+            <div>
+              <label>Shock Straps</label>
+              <input type="number" id="acc_shock_straps" min="0" value="0" />
+            </div>
+            <div>
+              <label>Pressure Relief Valve (100Psi)</label>
+              <input type="number" id="acc_prv" min="0" value="0" />
+              <span class="help">Part: 98934-066</span>
+            </div>
+          </div>
+          <p class="muted">Self-centering air kits include components for both dual and single steer setups.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="step4">
+      <header><h2>STEP 4 – Steerable Application Approval Criteria</h2></header>
+      <div class="body">
+        <p class="muted">Application approval required if any criteria are met.</p>
+        <div class="row cols-2">
+          <div><label>Any off road use</label><select id="crit_offroad"><option>No</option><option>Yes</option></select></div>
+          <div><label>Livestock OR Logging application</label><select id="crit_livestock"><option>No</option><option>Yes</option></select></div>
+          <div><label>Tip over Axle application</label><select id="crit_tipover"><option>No</option><option>Yes</option></select></div>
+          <div><label>Various suspension brand types and/or ride heights within axle group</label><select id="crit_various"><option>No</option><option>Yes</option></select></div>
+          <div><label>More than one steer axle within the axle group</label><select id="crit_multi"><option>No</option><option>Yes</option></select></div>
+          <div><label>Liftable non-steer axle present</label><select id="crit_lift_nonsteer"><option>No</option><option>Yes</option></select></div>
+          <div><label>Liftable steer axle present</label><select id="crit_lift_steer"><option>No</option><option>Yes</option></select></div>
+          <div><label>Steer axle requires speed lockout via TEBS</label><select id="crit_tebs"><option>No</option><option>Yes</option></select></div>
+          <div><label>Ride height codes mismatch between steer axle & paired [H] suspension</label><select id="crit_mismatch"><option>No</option><option>Yes</option></select></div>
+          <div><label>Split axle group</label><select id="crit_split"><option>No</option><option>Yes</option></select></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="axles">
+      <header><h2>Axle Builder</h2></header>
+      <div class="body">
+        <p class="muted">Add one or more axles and assign options. Quantities will be summarized below.</p>
+        <div id="axle_list"></div>
+        <div class="flex">
+          <button class="btn" id="add_axle">+ Add Axle</button>
+          <button class="btn ghost" id="clear_axles">Clear</button>
+        </div>
+        <h3>Summary</h3>
+        <table class="table" id="axle_summary">
+          <thead>
+            <tr>
+              <th>Axle #</th>
+              <th>Base Model</th>
+              <th>SOC</th>
+              <th>Brakes</th>
+              <th>Slack</th>
+              <th>Hub & Drum</th>
+              <th>ABS</th>
+              <th>Shock/Hubcap</th>
+              <th>Air Chambers</th>
+              <th>Ride Height</th>
+              <th>Qty</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <header><h2>Validation & Export</h2></header>
+      <div class="body">
+        <p id="status" class="status">Ready</p>
+        <div class="footer">
+          <button class="btn" id="export_json">Export JSON</button>
+          <button class="btn secondary" id="export_csv">Export CSV</button>
+          <button class="btn ghost" id="save_local">Save (local)</button>
+          <button class="btn ghost" id="load_local">Load (local)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted" style="text-align:center; padding:1rem;">Hendrickson – Australia • Terms and conditions: hendrickson.com.au</footer>
+  </main>
+
+<script>
+// --- Data model built from the order form ---
+const BASE_MODELS = [
+  // 22.5" wheels
+  { code: 'HN23L', desc: '(AANL230, 10.4T, Low Ride, Narrow Bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: false, family: 'AANL', mount: 'lowride', track: "73''" },
+  { code: 'HN23T', desc: '(AANT230, 10.4T, Top Mount, Narrow Bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: false, family: 'AANT', mount: 'top', track: "73''" },
+  { code: 'HW25L', desc: '(AAL250, 11.3T, Low Ride, Wide Bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: false, family: 'AAL', mount: 'lowride' },
+  { code: 'HW25T', desc: '(AAT250, 11.3T, Top Mount, Wide Bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: false, family: 'AAT', mount: 'top' },
+  { code: 'HS25L', desc: '(CONNEX ST, Steerable, 11.3T, Underslung, Wide bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: true, family: 'HS', mount: 'underslung' },
+  { code: 'HS23T', desc: '(CONNEX ST, Steerable, 10.4T, Top Mount, Wide bush)', soc: 'L', wheel: '22.5', brakeFamily: '16.5', steerable: true, family: 'HS', mount: 'top' },
+  // 19.5" wheels
+  { code: 'HW23L', desc: '(AAL230, 10.4T, Low Ride, Wide bush)', soc: 'J', wheel: '19.5', brakeFamily: '15', steerable: false, family: 'AAL', mount: 'lowride' }
+];
+
+const BRAKES = [
+  { code: '2', label: '2 – 16.5 x 7" HXS (CTA-016549)', soc: ['L'], allowSteer: true },
+  { code: 'A', label: 'A – 16.5 x 8 5/8" WXS (CTA-016549)', soc: ['L'], allowSteer: false },
+  { code: '3', label: '3 – 15 x 8 5/8" WXS (CTA-033672)', soc: ['J'], allowSteer: true }
+];
+
+const HUB_DRUM = [
+  { code: 'B', label: 'B – 10-Stud, PCD 285, ADI hub, Steel wheel, Cast Drum', soc:['L'] },
+  { code: 'C', label: 'C – 10-Stud, PCD 285, ADI hub, Steel wheel, Light Weight Drum', soc:['L'] },
+  { code: 'F', label: 'F – 10-Stud, PCD 285, ADI hub, Aluminium wheel, Cast Drum', soc:['L'] },
+  { code: 'G', label: 'G – 10-Stud, PCD 285, ADI hub, Aluminium wheel, Light Weight Drum', soc:['L'] },
+  { code: 'H', label: 'H – 10-Stud, PCD 335, Iron hub, Steel wheel, Cast Drum', soc:['L','J'] },
+  { code: 'J', label: 'J – 10-Stud, PCD 335, Iron hub, Aluminium wheel, Cast Drum', soc:['L','J'] },
+  { code: 'V', label: 'V – 8-Stud, PCD 275/335, Aluminium hub, Aluminium wheel, Light Weight Drum', soc:['J'] }
+];
+
+const RIDE_HEIGHT_AAT_AANT = [
+  { code:'Y', label:'12" (305mm) – Standard Travel' },
+  { code:'T', label:'13.5" (343mm) – Standard Travel' },
+  { code:'L', label:'13.5" (343mm) – High Control' },
+  { code:'V', label:'14" (356mm) – Standard Travel' },
+  { code:'W', label:'14" (356mm) – High Control' },
+  { code:'Z', label:'14" (356mm) – High Control' },
+  { code:'N', label:'15" (381mm) – Standard Travel' },
+  { code:'M', label:'15" (381mm) – High Control' },
+  { code:'P', label:'15" (381mm) – Liftable (Top Mount)' },
+  { code:'Q', label:'16" (406mm) – Standard Travel' },
+  { code:'O', label:'16" (406mm) – Liftable' },
+  { code:'R', label:'17" (432mm) – Standard Travel' },
+  { code:'S', label:'17" (432mm) – Liftable' },
+  { code:'A', label:'19" (483mm) – Standard Travel' },
+  { code:'X', label:'19" (483mm) – Liftable' }
+];
+
+const RIDE_HEIGHT_AAL_AANL = [
+  { code:'1', label:'6.5" (165mm) – Standard Travel' },
+  { code:'2', label:'7.5" (191mm) – Standard Travel' },
+  { code:'3', label:'9" (229mm) – Standard Travel' },
+  { code:'L', label:'9" (229mm) – Liftable' },
+  { code:'4', label:'9" (229mm) – Limited Jounce' },
+  { code:'P', label:'10" (254mm) – Standard Travel (AANL)' },
+  { code:'Q', label:'10" (254mm) – Standard Travel (AAL)' },
+  { code:'5', label:'12" (305mm) – Standard Travel' },
+  { code:'6', label:'12" (305mm) – Liftable' },
+  { code:'7', label:'12" (305mm) – Limited Jounce' }
+];
+
+const TIREMAAX_LB_SUITABLE_TYRES = ['11R22.5','275/70/R22.5','275/80/R22.5','295/75/R22.5','305/70/R22.5','385/65/R22.5','385/55/R22.5'];
+
+// LB-only ranges by base model family per note
+const TIREMAAX_LB_ONLY_23K = ['HN23T','HS23T'];
+const TIREMAAX_LB_ONLY_25K = ['HN23L','HW23L','HW25L','HW25T','HS25L'];
+
+// Utility
+function el(id){ return document.getElementById(id); }
+function setStatus(text, cls='ok'){
+  const s = el('status'); s.textContent = text; s.className = 'status ' + (cls || 'ok');
+}
+
+// Populate base models
+function populateBaseModels(){
+  const sel = el('base_model'); sel.innerHTML = '<option value="">Select…</option>' + BASE_MODELS.map(m => `<option value="${m.code}">${m.code} ${m.desc}</option>`).join('');
+}
+
+// Base model change handler
+function onBaseModelChange(){
+  const code = el('base_model').value; const m = BASE_MODELS.find(x => x.code === code);
+  if(!m){ el('base_model_meta').textContent = ''; return; }
+  el('base_model_meta').textContent = `SOC: ${m.soc} • Wheel: ${m.wheel}" • Brake: ${m.brakeFamily}" • ${m.steerable ? 'Steerable' : 'Fixed'} • Family: ${m.family.toUpperCase()}`;
+  el('wheel_size').value = m.wheel;
+  el('soc').value = m.soc;
+  el('brake_family').value = m.brakeFamily;
+  el('track').value = m.track || '';
+  // Refresh dependent options
+  refreshBrakeOptions();
+  refreshHubDrumOptions();
+  refreshRideHeights(m);
+  enforceShockAndChamberRules(m);
+}
+
+function refreshBrakeOptions(){
+  const soc = (el('soc').value || '').toUpperCase();
+  const isSteer = isSteerable();
+  const opts = BRAKES.filter(b => (!soc || b.soc.includes(soc)) && (isSteer ? b.allowSteer : true));
+  el('opt_brakes').innerHTML = opts.map(b => `<option value="${b.code}">${b.label}</option>`).join('');
+  el('brake_rules').textContent = soc ? `Filtered by SOC ${soc}${isSteer ? ' • steerable restrictions applied' : ''}` : 'Select SOC to filter brake options';
+}
+
+function refreshHubDrumOptions(){
+  const soc = (el('soc').value || '').toUpperCase();
+  const opts = HUB_DRUM.filter(h => (!soc || h.soc.includes(soc)));
+  el('opt_hubdrum').innerHTML = opts.map(h => `<option value="${h.code}">${h.label}</option>`).join('');
+  el('hubdrum_rules').textContent = soc ? `Filtered by SOC ${soc}` : 'Select SOC to filter hub/drum options';
+}
+
+function refreshRideHeights(m){
+  const target = el('ride_height');
+  let list = [];
+  if(!m){ target.innerHTML = '<option value="">Select base model first…</option>'; return; }
+  if(['AAT','AANT'].includes(m.family) || (m.family==='HS' && m.mount==='top')){
+    list = RIDE_HEIGHT_AAT_AANT;
+  } else if (['AAL','AANL'].includes(m.family) || (m.family==='HS' && m.mount==='underslung')){
+    list = RIDE_HEIGHT_AAL_AANL;
+  }
+  target.innerHTML = list.map(r => `<option value="${r.code}">${r.label}</option>`).join('');
+}
+
+function isSteerable(){
+  const code = el('base_model').value; const m = BASE_MODELS.find(x => x.code === code);
+  return !!(m && m.steerable);
+}
+
+function enforceShockAndChamberRules(m){
+  // Shock: disable options marked steerable N/A when steerable
+  const shockSel = el('opt_shock');
+  [...shockSel.options].forEach(o => o.disabled = false);
+  if(m?.steerable){
+    // P, Q, A, B are steerable N/A per sheet
+    ['P','Q','A','B'].forEach(c => {
+      const idx = [...shockSel.options].findIndex(o => o.value===c); if(idx>=0) shockSel.options[idx].disabled = true;
+    });
+  }
+  // If TIREMAAX selected, disable shock options that say TIREMAAX N/A
+  const tm = el('opt_axle').value; // P/TM or L/TL chosen?
+  const hasTM = (tm==='P');
+  const hasTLB = (tm==='L');
+  if(hasTM || hasTLB){
+    ['C','Q','B'].forEach(c => { const idx = [...shockSel.options].findIndex(o => o.value===c); if(idx>=0) shockSel.options[idx].disabled = true; });
+  }
+
+  // Chambers rules
+  const slack = el('opt_slack').value; const chamberSel = el('opt_chamber');
+  [...chamberSel.options].forEach(o => o.disabled = false);
+  // Not required not available with steerable
+  if(m?.steerable){ const idx = [...chamberSel.options].findIndex(o => o.value==='0'); if(idx>=0) chamberSel.options[idx].disabled = true; }
+  // 24 (3") not available with 6" slack
+  if(slack==='H'){ const idx = [...chamberSel.options].findIndex(o => o.value==='5'); if(idx>=0) chamberSel.options[idx].disabled = true; }
+}
+
+function onSlackOrAxleChange(){
+  const m = BASE_MODELS.find(x => x.code === el('base_model').value);
+  enforceShockAndChamberRules(m);
+}
+
+function validateTIREMAAX(){
+  const base = el('base_model').value; const tm = el('tiremaax').value;
+  const accWheel = el('acc_wheel_size').value;
+  let msgs = [];
+  if(tm==='TL'){ // PRO-LB
+    // Wheel size must be 22.5 for most listed tyres; allow 22.5 only here for simplicity
+    const tyreOk = accWheel==='22.5';
+    if(!tyreOk){ msgs.push('TIREMAAX PRO-LB requires 22.5" tyre sizes listed in note.'); }
+    if(TIREMAAX_LB_ONLY_23K.includes(base)) msgs.push('For 23K (HN23T, HS23T) – LB only.');
+    if(TIREMAAX_LB_ONLY_25K.includes(base)) msgs.push('For 25K (HN23L, HW23L, HW25L, HW25T, HS25L) – LB only.');
+  }
+  return msgs;
+}
+
+// Build Axle Builder items
+let axleCounter = 0; const axleList = [];
+function addAxle(){
+  axleCounter += 1; const axId = `ax_${axleCounter}`;
+  const div = document.createElement('div'); div.className = 'card'; div.style.marginBottom = '.75rem';
+  div.innerHTML = `
+    <div class="body">
+      <div class="row cols-4">
+        <div>
+          <label>Axle #</label>
+          <input type="number" id="${axId}_num" value="${axleCounter}" min="1" />
+        </div>
+        <div>
+          <label>Qty</label>
+          <input type="number" id="${axId}_qty" value="1" min="1" />
+        </div>
+        <div>
+          <label>Base Model</label>
+          <select id="${axId}_base">${BASE_MODELS.map(m => `<option value="${m.code}">${m.code}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label>SOC</label>
+          <input type="text" id="${axId}_soc" value="L" />
+        </div>
+      </div>
+      <div class="row cols-4">
+        <div>
+          <label>Brakes</label>
+          <select id="${axId}_brakes">${BRAKES.map(b => `<option value="${b.code}">${b.code}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label>Slack</label>
+          <select id="${axId}_slack"><option>F</option><option>G</option><option>H</option><option>J</option><option>K</option></select>
+        </div>
+        <div>
+          <label>Hub & Drum</label>
+          <select id="${axId}_hub">${HUB_DRUM.map(h => `<option value="${h.code}">${h.code}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label>ABS</label>
+          <select id="${axId}_abs"><option>1</option><option>2</option></select>
+        </div>
+      </div>
+      <div class="row cols-3">
+        <div>
+          <label>Shock/Hubcap</label>
+          <select id="${axId}_shock"><option>2</option><option>C</option><option>P</option><option>Q</option><option>A</option><option>B</option></select>
+        </div>
+        <div>
+          <label>Air Chambers</label>
+          <select id="${axId}_chamber"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </div>
+        <div>
+          <label>Ride Height</label>
+          <input type="text" id="${axId}_ride" placeholder="code" />
+        </div>
+      </div>
+      <div class="flex">
+        <button class="btn small ghost" onclick="removeAxle('${axId}', this)">Remove</button>
+      </div>
+    </div>
+  `;
+  el('axle_list').appendChild(div);
+  axleList.push(axId);
+  rebuildSummary();
+}
+
+function removeAxle(id, btn){
+  const card = btn.closest('.card'); card.remove();
+  const idx = axleList.indexOf(id); if(idx>=0) axleList.splice(idx,1);
+  rebuildSummary();
+}
+
+function rebuildSummary(){
+  const tbody = el('axle_summary').querySelector('tbody'); tbody.innerHTML = '';
+  axleList.forEach(id => {
+    const num = el(`${id}_num`).value;
+    const qty = el(`${id}_qty`).value;
+    const base = el(`${id}_base`).value;
+    const soc = el(`${id}_soc`).value;
+    const brakes = el(`${id}_brakes`).value;
+    const slack = el(`${id}_slack`).value;
+    const hub = el(`${id}_hub`).value;
+    const abs = el(`${id}_abs`).value;
+    const shock = el(`${id}_shock`).value;
+    const chamber = el(`${id}_chamber`).value;
+    const ride = el(`${id}_ride`).value;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${num}</td><td>${base}</td><td>${soc}</td><td>${brakes}</td><td>${slack}</td><td>${hub}</td><td>${abs}</td><td>${shock}</td><td>${chamber}</td><td>${ride}</td><td>${qty}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function exportJSON(){
+  const payload = collectPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hendrickson_drum_order.json'; a.click();
+}
+
+function exportCSV(){
+  const payload = collectPayload();
+  const rows = [
+    ['Customer','Fleet','Contact','Phone','Job','Order','DispatchWeld','DispatchSusp','Address','TrailerConfig','Comments'],
+    [payload.customer,payload.fleet,payload.contact,payload.phone,payload.job,payload.order,payload.dispatch_weld,payload.dispatch_susp,payload.address,payload.trailer_config,payload.comments],
+    [],
+    ['Axle#','Base Model','SOC','Brakes','Slack','HubDrum','ABS','Shock','Chamber','Ride Height','Qty']
+  ];
+  payload.axles.forEach(a => rows.push([a.num,a.base,a.soc,a.brakes,a.slack,a.hubdrum,a.abs,a.shock,a.chamber,a.rideheight,a.qty]));
+  const csv = rows.map(r => r.map(v => '"'+(v||'')+'"').join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hendrickson_drum_order.csv'; a.click();
+}
+
+function collectPayload(){
+  const tmMsgs = validateTIREMAAX();
+  const payload = {
+    customer: el('customer').value,
+    fleet: el('fleet').value,
+    contact: el('contact').value,
+    phone: el('phone').value,
+    job: el('job').value,
+    order: el('order').value,
+    dispatch_weld: el('dispatch_weld').value,
+    dispatch_susp: el('dispatch_susp').value,
+    address: el('address').value,
+    trailer_config: el('trailer_config').value,
+    comments: el('comments').value,
+    base: {
+      model: el('base_model').value,
+      wheel_size: el('wheel_size').value,
+      soc: el('soc').value,
+      track: el('track').value,
+      brake_family: el('brake_family').value,
+      spindle: el('spindle').value,
+      axle: el('axle').value
+    },
+    options: {
+      axle: el('opt_axle').value,
+      brakes: el('opt_brakes').value,
+      slack: el('opt_slack').value,
+      wheel_bearing: el('opt_wb').value,
+      hubdrum: el('opt_hubdrum').value,
+      abs: el('opt_abs').value,
+      shock: el('opt_shock').value,
+      chamber: el('opt_chamber').value,
+      ride_height: el('ride_height').value
+    },
+    accessories: {
+      tiremaax: el('tiremaax').value,
+      acc_wheel_size: el('acc_wheel_size').value,
+      wheel_style: el('wheel_style').value,
+      wheel_material: el('wheel_mat').value,
+      trailer: el('acc_trailer').value,
+      pressure: el('pressure').value,
+      ebs: el('ebs').value,
+      indicator: el('indicator').value,
+      steerable: {
+        sc_dual: +el('acc_sc_dual').value,
+        sc_dual_ebs: +el('acc_sc_dual_ebs').value,
+        sc_ss: +el('acc_sc_ss').value,
+        sc_ss_ebs: +el('acc_sc_ss_ebs').value,
+        lift_ht230: +el('acc_lift_ht230').value,
+        lift_ht250: +el('acc_lift_ht250').value,
+        valve_autoauto: +el('acc_valve_autoauto').value,
+        valve_automan: +el('acc_valve_automan').value,
+        shock_straps: +el('acc_shock_straps').value,
+        prv_100: +el('acc_prv').value
+      }
+    },
+    criteria: {
+      offroad: el('crit_offroad').value,
+      livestock: el('crit_livestock').value,
+      tipover: el('crit_tipover').value,
+      various: el('crit_various').value,
+      multi: el('crit_multi').value,
+      lift_nonsteer: el('crit_lift_nonsteer').value,
+      lift_steer: el('crit_lift_steer').value,
+      tebs: el('crit_tebs').value,
+      mismatch: el('crit_mismatch').value,
+      split: el('crit_split').value
+    },
+    axles: axleList.map(id => ({
+      num: +el(`${id}_num`).value,
+      qty: +el(`${id}_qty`).value,
+      base: el(`${id}_base`).value,
+      soc: el(`${id}_soc`).value,
+      brakes: el(`${id}_brakes`).value,
+      slack: el(`${id}_slack`).value,
+      hubdrum: el(`${id}_hub`).value,
+      abs: el(`${id}_abs`).value,
+      shock: el(`${id}_shock`).value,
+      chamber: el(`${id}_chamber`).value,
+      rideheight: el(`${id}_ride`).value
+    })),
+    validation: tmMsgs
+  };
+  return payload;
+}
+
+function saveLocal(){
+  const payload = collectPayload(); localStorage.setItem('hendrickson_drum_order', JSON.stringify(payload)); setStatus('Saved to your browser (local)', 'ok');
+}
+function loadLocal(){
+  const raw = localStorage.getItem('hendrickson_drum_order'); if(!raw){ setStatus('No local save found', 'warn'); return; }
+  const p = JSON.parse(raw);
+  el('customer').value = p.customer || ''; el('fleet').value = p.fleet || ''; el('contact').value = p.contact || '';
+  el('phone').value = p.phone || ''; el('job').value = p.job || ''; el('order').value = p.order || '';
+  el('dispatch_weld').value = p.dispatch_weld || ''; el('dispatch_susp').value = p.dispatch_susp || '';
+  el('address').value = p.address || ''; el('trailer_config').value = p.trailer_config || '';
+  el('comments').value = p.comments || '';
+  el('base_model').value = p.base?.model || ''; onBaseModelChange();
+  el('wheel_size').value = p.base?.wheel_size || ''; el('soc').value = p.base?.soc || '';
+  el('track').value = p.base?.track || ''; el('brake_family').value = p.base?.brake_family || '';
+  el('spindle').value = p.base?.spindle || ''; el('axle').value = p.base?.axle || '';
+
+  el('opt_axle').value = p.options?.axle || 'C'; refreshBrakeOptions(); el('opt_brakes').value = p.options?.brakes || '';
+  el('opt_slack').value = p.options?.slack || 'F'; onSlackOrAxleChange();
+  refreshHubDrumOptions(); el('opt_hubdrum').value = p.options?.hubdrum || '';
+  el('opt_abs').value = p.options?.abs || '1'; el('opt_shock').value = p.options?.shock || '2';
+  el('opt_chamber').value = p.options?.chamber || '1'; el('ride_height').value = p.options?.ride_height || '';
+
+  el('tiremaax').value = p.accessories?.tiremaax || 'none'; el('acc_wheel_size').value = p.accessories?.acc_wheel_size || '22.5';
+  el('wheel_style').value = p.accessories?.wheel_style || 'dual'; el('wheel_mat').value = p.accessories?.wheel_material || 'aluminium';
+  el('acc_trailer').value = p.accessories?.trailer || '2'; el('pressure').value = p.accessories?.pressure || '085';
+  el('ebs').value = p.accessories?.ebs || 'none'; el('indicator').value = p.accessories?.indicator || 'none';
+  el('acc_sc_dual').value = p.accessories?.steerable?.sc_dual || 0; el('acc_sc_dual_ebs').value = p.accessories?.steerable?.sc_dual_ebs || 0;
+  el('acc_sc_ss').value = p.accessories?.steerable?.sc_ss || 0; el('acc_sc_ss_ebs').value = p.accessories?.steerable?.sc_ss_ebs || 0;
+  el('acc_lift_ht230').value = p.accessories?.steerable?.lift_ht230 || 0; el('acc_lift_ht250').value = p.accessories?.steerable?.lift_ht250 || 0;
+  el('acc_valve_autoauto').value = p.accessories?.steerable?.valve_autoauto || 0; el('acc_valve_automan').value = p.accessories?.steerable?.valve_automan || 0;
+  el('acc_shock_straps').value = p.accessories?.steerable?.shock_straps || 0; el('acc_prv').value = p.accessories?.steerable?.prv_100 || 0;
+
+  el('crit_offroad').value = p.criteria?.offroad || 'No'; el('crit_livestock').value = p.criteria?.livestock || 'No';
+  el('crit_tipover').value = p.criteria?.tipover || 'No'; el('crit_various').value = p.criteria?.various || 'No';
+  el('crit_multi').value = p.criteria?.multi || 'No'; el('crit_lift_nonsteer').value = p.criteria?.lift_nonsteer || 'No';
+  el('crit_lift_steer').value = p.criteria?.lift_steer || 'No'; el('crit_tebs').value = p.criteria?.tebs || 'No';
+  el('crit_mismatch').value = p.criteria?.mismatch || 'No'; el('crit_split').value = p.criteria?.split || 'No';
+
+  // Rebuild axles
+  el('axle_list').innerHTML = ''; axleList.splice(0, axleList.length);
+  (p.axles||[]).forEach(a => { addAxle(); const id = axleList[axleList.length-1];
+    el(`${id}_num`).value = a.num; el(`${id}_qty`).value = a.qty;
+    el(`${id}_base`).value = a.base; el(`${id}_soc`).value = a.soc;
+    el(`${id}_brakes`).value = a.brakes; el(`${id}_slack`).value = a.slack;
+    el(`${id}_hub`).value = a.hubdrum; el(`${id}_abs`).value = a.abs;
+    el(`${id}_shock`).value = a.shock; el(`${id}_chamber`).value = a.chamber;
+    el(`${id}_ride`).value = a.rideheight;
+  });
+  rebuildSummary();
+  setStatus('Loaded from your browser (local)', 'ok');
+}
+
+function recalc(){
+  const errs = [];
+  // Slack adjuster constraints
+  const base = BASE_MODELS.find(x => x.code === el('base_model').value);
+  const slack = el('opt_slack').value;
+  if(base){
+    if((base.family==='AANL' || base.steerable===true) && ['F','J','K'].includes(slack)){
+      errs.push('Slack 5", 6.5" & 7" not available with AANL & Steerables.');
+    }
+  }
+  // Brakes SOC filter is already applied, but validate
+  const soc = (el('soc').value||'').toUpperCase(); const br = el('opt_brakes').value;
+  const bdef = BRAKES.find(b => b.code===br);
+  if(bdef && !bdef.soc.includes(soc)) errs.push('Selected brake option is not compatible with current SOC.');
+  // Hub & drum SOC
+  const hd = el('opt_hubdrum').value; const hddef = HUB_DRUM.find(h => h.code===hd);
+  if(hddef && !hddef.soc.includes(soc)) errs.push('Selected hub/drum option is not compatible with current SOC.');
+  // TIREMAAX validation messages
+  const tmMsgs = validateTIREMAAX(); errs.push(...tmMsgs);
+  // Chambers + underslung steerable tyre constraint
+  const chamber = el('opt_chamber').value;
+  if(base?.steerable && base?.mount==='underslung' && ['7','8'].includes(chamber)){
+    const wheelSize = el('acc_wheel_size').value; if(wheelSize !== '22.5'){ errs.push('24/30 or 30/30 (3") with underslung steerable only allowed with 11R22.5 tyres.'); }
+  }
+  if(errs.length){ setStatus('Issues: ' + errs.join(' • '), 'warn'); }
+  else { setStatus('All selections look compatible ✓', 'ok'); }
+}
+
+// Event bindings
+function bind(){
+  populateBaseModels();
+  el('base_model').addEventListener('change', ()=>{ onBaseModelChange(); recalc(); });
+  el('soc').addEventListener('input', ()=>{ refreshBrakeOptions(); refreshHubDrumOptions(); recalc(); });
+  el('opt_axle').addEventListener('change', ()=>{ const m = BASE_MODELS.find(x => x.code===el('base_model').value); enforceShockAndChamberRules(m); recalc(); });
+  el('opt_slack').addEventListener('change', ()=>{ onSlackOrAxleChange(); recalc(); });
+  el('opt_chamber').addEventListener('change', recalc);
+  el('tiremaax').addEventListener('change', recalc);
+  el('acc_wheel_size').addEventListener('change', recalc);
+  el('add_axle').addEventListener('click', ()=>{ addAxle(); });
+  el('clear_axles').addEventListener('click', ()=>{ el('axle_list').innerHTML=''; axleList.splice(0, axleList.length); rebuildSummary(); });
+  el('export_json').addEventListener('click', exportJSON);
+  el('export_csv').addEventListener('click', exportCSV);
+  el('save_local').addEventListener('click', saveLocal);
+  el('load_local').addEventListener('click', loadLocal);
+}
+
+bind();
+setTimeout(()=>{ onBaseModelChange(); recalc(); }, 50);
+
+</script>
+</body>
+</html>
